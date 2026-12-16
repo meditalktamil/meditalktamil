@@ -86,7 +86,7 @@ app.post("/api/admin/products", requireAdmin, upload.single("pdf"), (req,res) =>
   const title = String(req.body.title || "").trim().slice(0,120);
   const description = String(req.body.description || "").trim().slice(0,1000);
   const price = Number(req.body.price);
-  if (!title || !Number.isFinite(price) || price < 1 || price > 100000) {
+  if (!title || !Number.isFinite(price) || price < 0 || price > 100000) {
     fs.unlinkSync(req.file.path);
     return res.status(400).json({error:"Enter a title and a valid price in rupees"});
   }
