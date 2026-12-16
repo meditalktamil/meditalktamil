@@ -114,6 +114,25 @@ app.post("/api/verify-payment", (req,res) => {
   db.prepare("UPDATE orders SET payment_id=?,status='paid' WHERE razorpay_order_id=?").run(razorpay_payment_id,razorpay_order_id);
   res.json({ok:true,downloadUrl:"/api/download/"+order.id});
 });
+
+app.get("/api/free-download/:productId", (req, res) => {
+  const product = db.prepare(
+    "SELECT * FROM products WHERE id=? AND price_paise=0"
+  ).get(Number(req.params.productId));
+
+  if (!product) {
+    return res.status(404).send("Free product not found.");
+  }
+
+  const file = path.join(UPLOAD_DIR, product.file_name);
+
+  if (!fs.existsSync(file)) {
+    return res.status(404).send("File not found.");
+  }
+
+  res.download(file, path.basename(file, ".pdf") + ".pdf");
+});
+
 app.get("/api/download/:orderId", (req,res) => {
   const order = db.prepare("SELECT * FROM orders WHERE id=? AND status='paid'").get(Number(req.params.orderId));
   if (!order) return res.status(403).send("Payment not verified.");
