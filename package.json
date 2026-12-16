@@ -1,11 +1,16 @@
+
 {
   "name": "meditalk-tamil-store",
   "version": "1.0.0",
   "private": true,
-  "description": "Meditalk Tamil pharmacy notes store starter",
+  "description": "Meditalk Tamil pharmacy notes store",
   "main": "server.js",
-  "scripts": { "start": "node server.js", "dev": "node --watch server.js" },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
   "dependencies": {
+    "@supabase/supabase-js": "^2.57.0",
     "bcryptjs": "^2.4.3",
     "better-sqlite3": "^11.7.0",
     "cookie-parser": "^1.4.7",
